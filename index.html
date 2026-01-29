@@ -1,0 +1,170 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYSTEMA • O Corpo é o Personagem</title>  <!-- PWA -->  <link rel="manifest" href="manifest.json">  <style>
+    :root {
+      --bg: #0b0b12;
+      --card: #151522;
+      --primary: #7a2cff;
+      --secondary: #9d7bff;
+      --danger: #ff3b3b;
+      --success: #2ecc71;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: #f1f1f1;
+    }
+
+    header {
+      padding: 20px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      background: linear-gradient(90deg, var(--primary), #b44cff);
+    }
+
+    section {
+      max-width: 900px;
+      margin: auto;
+      padding: 20px;
+    }
+
+    h2 { color: var(--secondary); }
+
+    .card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 14px;
+      margin-bottom: 16px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin: 6px 0 12px;
+      border-radius: 8px;
+      border: none;
+    }
+
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button.danger { background: var(--danger); }
+    button.success { background: var(--success); }
+
+    .hidden { display: none; }
+
+    .status-bar {
+      height: 10px;
+      background: #333;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .status-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      opacity: 0.6;
+      font-size: 14px;
+    }
+  </style></head>
+<body><header>SYSTEMA • Evolua ou permaneça no mesmo nível</header><section id="cadastro">
+  <h2>📋 Cadastro Inicial</h2>
+  <div class="card">
+    <h3>🗡️ Missão de Hoje</h3>
+    <p id="missao">Despertar do Corpo</p>
+    <p id="descricaoMissao">Complete todos os exercícios abaixo:</p><label><input type="checkbox" class="treino" /> 3x Flexões</label><br>
+<label><input type="checkbox" class="treino" /> 3x Agachamentos</label><br>
+<label><input type="checkbox" class="treino" /> 3x Prancha (30s)</label><br><br>
+
+<button class="success" onclick="concluirMissao()">Finalizar Treino</button>
+
+  </div>  <div class="card">
+    <h3>🤖 Sistema</h3>
+    <p id="falaIA"></p>
+  </div>  <div class="card">
+    <h3>☁️ Conta</h3>
+    <p>Progresso salvo automaticamente.</p>
+    <button>Entrar com Google</button>
+  </div>
+</section><footer>SYSTEMA © 2026</footer><script>
+  let user = JSON.parse(localStorage.getItem('user')) || null;
+
+  function finalizarCadastro() {
+    user = {
+      nome: nome.value,
+      xp: 0,
+      rank: 'F'
+    };
+    localStorage.setItem('user', JSON.stringify(user));
+    iniciar();
+  }
+
+  function iniciar() {
+    if (!user) return;
+    cadastro.classList.add('hidden');
+    dashboard.classList.remove('hidden');
+    bemvindo.innerText = `Seja bem-vindo, ${user.nome}`;
+    atualizarUI();
+    falaIA.innerText = 'Usuário identificado. Missão liberada.';
+  }
+
+  function concluirMissao() {
+    const checks = document.querySelectorAll('.treino');
+    let completos = true;
+
+    checks.forEach(c => {
+      if (!c.checked) completos = false;
+    });
+
+    if (!completos) {
+      falaIA.innerText = 'Treino incompleto. Complete todas as etapas.';
+      return;
+    }
+
+    user.xp += 50;
+
+    if (user.xp >= 100) {
+      user.xp = 0;
+      user.rank = 'E';
+      falaIA.innerText = 'Evolução confirmada. Rank elevado.';
+    } else {
+      falaIA.innerText = 'Missão concluída. Disciplina reconhecida.';
+    }
+
+    localStorage.setItem('user', JSON.stringify(user));
+    atualizarUI();
+  }
+    localStorage.setItem('user', JSON.stringify(user));
+    atualizarUI();
+  }
+
+  function atualizarUI() {
+    xp.innerText = user.xp;
+    rank.innerText = user.rank;
+    xpBar.style.width = user.xp + '%';
+  }
+
+  iniciar();
+</script></body>
+  </html>
